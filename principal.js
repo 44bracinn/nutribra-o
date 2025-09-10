@@ -1,36 +1,58 @@
-//Esse bloco vai alterar o nome do título e subtítulo
-var pacientes = document.querySelector(".titulo-segundario");
+//esse bloco vai alterar o nome do titulo e subtitulo
+var pacientes = document.querySelector(".titulo_secundario");
+pacientes.textContent = "Meus Pacientes";
 var titulo = document.querySelector(".titulo");
-pacientes.textcontent = "Meus pacientes";
-pacientes.textcontent = "Braço nutri";
+titulo.textContent = "Braço Nutrição";
 
-//Esse vai criar variavel buscar id do primero paciente e acessa o peso do primeiro paciente
-var paciente = document.querySelector("#primeiro-paciente");
-var tdPeso = paciente.querySelector(".info-peso");
-var peso = tdPeso.textContent;
+//Esse vai criar variavel buscar id do primeiro paciente e acessa o peso do primeiro paciente
 
-//Buscar o elemento da altura e altera seu conteudo
-var tdAltura = paciente.querySelector(".info-altura");
-var altura = tdAltura.textContent;
+var pacientes = document.querySelectorAll(".paciente");
 
-//Calcule o IMC e altere no elemento
-var IMC = peso / (altura * altura);
+for(var i = 0; i < pacientes.length; i++){
+    var paciente = pacientes[i];
 
-//Valores booleanos
-var pesoValido = true;
-var alturaValida = true;
+    var tdPeso = paciente.querySelector(".info-peso");
+    var peso = tdPeso.textContent;
 
-//Alerta caso peso e altura sejam inválidos
-if(peso <= 0 || peso >= 1000){
-    var pesoValido = false;
-    alert("Peso Inválido!");
+    //busca o elemento da altura e altera seu conteúdo
+    var tdAltura = paciente.querySelector(".info-altura");
+    var altura = tdAltura.textContent;
+
+    //cria variavel imc para fazer o cálculo e achar o imc do paciente
+    var IMC = peso / (altura * altura);
+
+
+    //valores booleanos
+    var pesoValido = true;
+    var alturaValida = true;
+
+    if(pesoValido && alturaValida){
+        var tdIMC = paciente.querySelector(".info-imc");
+        tdIMC.textContent = IMC.toFixed(2);
+    }
+
+
+    //alerta caso peso e altura sejam inválidos
+    if(peso <= 0 || peso >= 1000){
+        console.log("Peso Inválido");
+        var pesoValido = false;
+        tdIMC.textContent = "Peso Inválido!";
+        paciente.classList.add("paciente-invalido");
+    
+    }   
+
+    if(altura <= 0 || altura >= 3.00){
+        console.log("Altura Inválida!");
+        var AlturaValida = false;
+        tdIMC.textContent = "Altura Inválida!";
+        paciente.classList.add("paciente-invalido");
+        
+    }
+
+    
 }
-if(altura <= 0 || altura >= 3.00){
-    var alturaValida = false;
-    alert("Altura Inválida!");
-}
+titulo.addEventListener('click', mostrarMensagem)
 
-if(pesoValido && alturaValida){
-    var tdIMC = paciente.querySelector(".info-imc");
-    tdIMC.textContent = IMC;
+function mostrarMensagem(){
+    alert("Braço foi clicado");
 }
