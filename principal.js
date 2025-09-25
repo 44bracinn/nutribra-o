@@ -19,8 +19,7 @@ for(var i = 0; i < pacientes.length; i++){
     var altura = tdAltura.textContent;
 
     //cria variavel imc para fazer o cálculo e achar o imc do paciente
-    var IMC = peso / (altura * altura);
-
+    var IMC = calculeIMC(peso, altura);
 
     //valores booleanos
     var pesoValido = true;
@@ -28,9 +27,8 @@ for(var i = 0; i < pacientes.length; i++){
 
     if(pesoValido && alturaValida){
         var tdIMC = paciente.querySelector(".info-imc");
-        tdIMC.textContent = IMC.toFixed(2);
+        tdIMC.textContent = IMC;
     }
-
 
     //alerta caso peso e altura sejam inválidos
     if(peso <= 0 || peso >= 1000){
@@ -48,11 +46,14 @@ for(var i = 0; i < pacientes.length; i++){
         paciente.classList.add("paciente-invalido");
         
     }
-
     
-}
-titulo.addEventListener('click', mostrarMensagem)
 
-function mostrarMensagem(){
-    alert("Braço foi clicado");
+
+}
+
+function calculeIMC(){
+
+    var imc = peso / (altura * altura);
+
+    return imc.toFixed(2);
 }
